@@ -1,4 +1,4 @@
-/* Mobile responsive */
+/* Desktop responsive */
 @media screen and (min-width:1200px) {
     td {
         padding: 8px !important;
@@ -14,11 +14,78 @@
         top: 32px;
         right: 32px;
     }
+
+    #factureLogo2 {
+        width: 25px;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .NoteBLockFacture {
+        margin-top: 32px;
+    }
+
+    .total_ttx {
+        font-size: 11px;
+    }
+
+
 }
 
 
-
+/* Mobile responsive */
 @media screen and (max-width:1200px) {
+
+    .total_ttx {
+        font-size: 1vw !important;
+    }
+
+    #negotiateState {
+        font-size: 2vw;
+    }
+
+    #FactureTotal {
+        font-size: 2.5vw;
+    }
+
+    .NoteBLockFacture {
+        margin-top: 2vw;
+    }
+
+    .factureNumeroDeSerie {
+        font-size: 1.6vw;
+    }
+
+    .iconsFacture {
+        font-size: 2vw !important;
+    }
+
+    .iconsFacture svg {
+        width: 2vw !important;
+    }
+
+    .contact-info {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+
+    #factureLogo2 {
+        width: 5vw;
+    }
+
+    #nameCompanyFacture {
+        font-size: 2.3vw;
+    }
+
+    #secteurFacture {
+        font-size: 1.8vw;
+    }
 
     .close-facture-render {
         display: none !important;
@@ -225,10 +292,25 @@
 
     #factureNomClient {
         padding-top: 8px;
+        font-size: 2vw;
+    }
+
+    .factureTable td,
+    .factureTable th {
+        font-size: 1.2vw !important;
+    }
+
+    .factureTable td:first-child {
+        width: 1vw;
+    }
+
+    .factureTable td:nth-child(4) {
+        width: 1vw;
     }
 
     .veuillez {
         padding-top: 4px !important;
+        font-size: 1.6vw;
     }
 
     .factureTable {
@@ -285,19 +367,19 @@
     }
 
     .containerFacture .header {
-        padding: 16px 45px !important;
+        padding: 2vw 4vw !important;
     }
 
     .containerFacture .invoice {
-        font-size: 11px;
         font-weight: bold;
-        padding: 9px 12px;
+        padding: 1vw 2vw;
+        font-size: 2.6vw;
         border-top-right-radius: 8px;
         border-top-left-radius: 8px;
     }
 
     #dateFacture {
-        font-size: 12px !important;
+        font-size: 1.8vw !important;
     }
 
     .containerFacture svg {

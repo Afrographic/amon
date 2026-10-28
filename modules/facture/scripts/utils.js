@@ -119,6 +119,79 @@ class HelperFunction {
     });
   }
 
+  static async exportDivToPDF() {
+    const { jsPDF } = window.jspdf;
+    
+    let   element = document.querySelector(".containerFacture");
+    
+
+    if (!element) {
+      throw new Error("Element not found.");
+    }
+
+    const canvas = await html2canvas(element, {
+      scale: 4, // Lower resolution = smaller PDF
+      useCORS: true,
+      logging: false,
+      backgroundColor: "#ffffff",
+    });
+
+    const imgData = canvas.toDataURL("image/jpeg", 0.45);
+
+    const pdf = new jsPDF({
+      orientation: "p",
+      unit: "mm",
+      format: "a4",
+      compress: true,
+    });
+
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    const imgWidth = pageWidth;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+    let heightLeft = imgHeight;
+    let position = 0;
+
+    pdf.addImage(
+      imgData,
+      "JPEG",
+      0,
+      position,
+      imgWidth,
+      imgHeight,
+      undefined,
+      "FAST",
+    );
+
+    heightLeft -= pageHeight;
+
+    while (heightLeft > 0) {
+      position -= pageHeight;
+      pdf.addPage();
+
+      pdf.addImage(
+        imgData,
+        "JPEG",
+        0,
+        position,
+        imgWidth,
+        imgHeight,
+        undefined,
+        "FAST",
+      );
+
+      heightLeft -= pageHeight;
+    }
+
+    let client = localStorage.getItem("client");
+    let numeroSerie = localStorage.getItem("numeroSerie");
+    let fileName = `#${numeroSerie} - Facture - ${client}.pdf`;
+
+    pdf.save(fileName);
+  }
+
   static exportImage() {
     let numeroSerie = localStorage.getItem("numeroSerie");
     let client = localStorage.getItem("client");
@@ -160,15 +233,15 @@ class HelperFunction {
 
     // Create PDF (A4 portrait, mm units)
     //const pdf = new jsPDF("p", "mm", "a4");
-    let pdfHeight =  parseInt(imageHeight) * (25.9 / 96) -40;
-    if(window.innerWidth <= 1000){
-      pdfHeight+=window.innerHeight/4;
+    let pdfHeight = parseInt(imageHeight) * (25.9 / 96) - 40;
+    if (window.innerWidth <= 1000) {
+      pdfHeight += window.innerHeight / 4;
     }
 
     const pdf = new jsPDF({
       orientation: "portrait",
       unit: "px",
-      format: [210,pdfHeight],
+      format: [210, pdfHeight],
     });
 
     const pageWidth = pdf.internal.pageSize.getWidth();

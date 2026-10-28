@@ -989,17 +989,17 @@
           class="row g16 companyFactureForPrint"
           style="background-color: #eaeaea; padding: 0 16px"
         >
-          <img src="" alt="" id="factureLogo2" width="25px" />
-          <h2 id="nameCompanyFacture" style="color: #262626">
+          <img src="" alt="" id="factureLogo2" />
+          <h2 id="nameCompanyFacture" style="color: #262626;">
             Afrographix Studio
           </h2>
-          <div id="secteurFacture" style="color: grey">
+          <div id="secteurFacture" style="color: grey;">
             Motion design | Developpement de logiciels et d'applications
           </div>
         </div>
 
         <div class="header">
-          <div class="column g8">
+          <div class="contact-info">
             <div class="row g16 iconsFacture">
               <svg width="16px" viewBox="0 0 14.29 18.08">
                 <defs>
@@ -1115,7 +1115,7 @@
               <td>#</td>
               <td>Article</td>
               <td>Prix</td>
-              <td>Quantite</td>
+              <td>Qte</td>
               <td>Total</td>
             </tr>
             <tbody id="factureTableauRender">
@@ -1187,7 +1187,7 @@
             class="totalFacturePrinter"
           >
             <div class="invoice gradient">
-              <div style="font-size: 12px">Total TTX</div>
+              <div  class="total_ttx">Total TTX</div>
               <div id="FactureTotal">850 000 XAF</div>
             </div>
             <h2 style="color: black" id="negotiateState">Non negociable</h2>
@@ -1204,7 +1204,7 @@
           </div>
 
           <div class="row jcsb" style="align-items: flex-end">
-            <div style="margin-top: 8px" class="NoteBLockFacture">
+            <div class="NoteBLockFacture">
               <div>
                 <img src="assets/images/info@900x.png" alt="" width="16px" />
               </div>
@@ -1529,7 +1529,7 @@
       function printJS() {
         //window.print();
         //HelperFunction.printWebPage("Loader");
-        HelperFunction.exportImage();
+        HelperFunction.exportDivToPDF();
       }
 
       function sleep(ms) {
