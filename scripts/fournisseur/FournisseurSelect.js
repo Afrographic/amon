@@ -14,7 +14,7 @@ class FournisseurSelect {
     let fournisseursDB = await Repo.get_all();
 
     if (fournisseursDB.length == 0) {
-      catItemsContainer.style.display = "none";
+    //  catItemsContainer.style.display = "none";
     } else {
       emptyFournisseur.style.display = "none";
     }

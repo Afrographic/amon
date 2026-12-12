@@ -11,12 +11,12 @@ class CategorieSelect {
 
     let collectionsAmon = localStorage.getItem("AmonCategories");
     if (collectionsAmon == null) {
-      catItemsContainer.style.display = "none";
+      //catItemsContainer.style.display = "none";
       return;
     }
     collectionsAmon = JSON.parse(collectionsAmon);
     if (collectionsAmon.length == 0) {
-      catItemsContainer.style.display = "none";
+     // catItemsContainer.style.display = "none";
     } else {
       emptyCatArea.style.display = "none";
     }
@@ -39,15 +39,12 @@ class CategorieSelect {
         </div>
         `;
     }
+    catItemsContainer.style.display = "flex !important" ;
   }
 
   static showCategorieList() {
     if (window.innerWidth <= 1000) {
-      history.pushState(
-        { page: "select-categorie" },
-        "",
-        "?select-categorie",
-      );
+      history.pushState({ page: "select-categorie" }, "", "?select-categorie");
       localStorage.setItem("current-page", "select-categorie");
     }
     let itemsHolder = document.querySelector("#items-cat-holder");
